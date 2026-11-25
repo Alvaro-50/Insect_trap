@@ -10,7 +10,15 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+```
 
+```{r cargar librerias}
+library(dplyr)
+library(ggplot2)
+library(knitr)
+```
 
+```{r leer datos}
+Datos <- read.csv("/home/b32morba/Desktop/Insect_trap/Insect Light Trap_files/Thomsen_Jørgensen_et_al._JAE_All_data_1992-2009.csv")
 ```
 
