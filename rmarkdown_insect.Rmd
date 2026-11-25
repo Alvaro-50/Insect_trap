@@ -1,0 +1,14 @@
+---
+title: "Insect_trap"
+author: "Alvaro Morillo, Pablo Luque, David Clapes"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: TRUE
+    number_sections: TRUE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
