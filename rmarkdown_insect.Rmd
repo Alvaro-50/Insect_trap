@@ -23,7 +23,14 @@ library(knitr)
 Datos <- read.csv("Insect Light Trap_files/Thomsen_Jørgensen_et_al._JAE_All_data_1992-2009.csv")
 ```
 
-A continuación hacemos una selección de columnas que nos interesan, todas excepto "date1" y "date2".
+#Introducción
+
+Los insectos son una clase (Insecta) del filo artrópodos con ciertas características en común, como un par de antenas y tres pares de patas. Es el grupo con más especies descritas actualmente, con aproximadamente **un millón de especies**, aunque se cree que pueden haber de diez a veinte millones de especies en la Tierra. Según la [UNEP](https://www.unep.org/es) (United Nations Environment Programme) más de un 45% de las especies están en peligro de extinción por el cambio climático, especialmente grupos como lepidópteros y coleópteros, y en este análisis de datos veremos cómo afecta este aumento de temperatura a unas poblaciones de estos insectos en Copenhagen.
+
+En este informe se pretenden analizar cambios presentados en la riqueza de especies y abundancia de individuos. También se busca predecir qué orden logrará adaptarse mejor a las condiciones de temperatura a las que se expondrán los insectos con el cambio climático. Por último, se determinará la familia con mayor abundancia de individuos al inicio del muestreo (1992) y al final (2009) pudiendo así comparar resultados. 
+
+Utilizamos un conjunto de datos para el cuál se fueron realizando observaciones durante 17 años. Este conjunto de datos viene dispuesto en forma de tabla con 7 columnas y hasta 44088 filas, para el cuál seleccionamos las columnas de orden, familia, especie, año e individuos.
+
 
 ```{r seleccionar columnas}
 Datos_año <- Datos %>%
