@@ -356,7 +356,16 @@ display: none;
 
 </div>
 
+<div id="TOC">
+<ul>
+<li><a href="#hip%C3%B3tesis" id="toc-hipótesis"><span class="toc-section-number">1</span> Hipótesis</a></li>
+<li><a href="#an%C3%A1lisis-de-la-riqueza-de-especies" id="toc-análisis-de-la-riqueza-de-especies"><span class="toc-section-number">2</span> Análisis de la riqueza de
+especies</a></li>
+</ul>
+</div>
 
+<p>A continuación hacemos una selección de columnas que nos interesan,
+todas excepto “date1” y “date2”.</p>
 <pre><code>## 
 ## Adjuntando el paquete: &#39;dplyr&#39;</code></pre>
 <pre><code>## The following objects are masked from &#39;package:stats&#39;:
@@ -478,6 +487,20 @@ individuos.</p>
 </tr>
 </tbody>
 </table>
+<div id="hipótesis" class="section level1" number="1">
+<h1><span class="header-section-number">1</span> Hipótesis</h1>
+<p>¿La comunidad de insectos cambiará con el tiempo?<br />
+- ¿Disminuirá o aumentará la riqueza de especies?<br />
+- ¿Disminuirá o aumentará la abundancia de especies?<br />
+- ¿Cuál se verá menos perjudicado por el aumento de temperatura,
+coleópteros o lepidópteros?<br />
+- ¿Qué familia es más abundante en coleópteros y lepidópteros? ¿Ha
+cambiado la familia al pasar el tiempo?<br />
+</p>
+</div>
+<div id="análisis-de-la-riqueza-de-especies" class="section level1" number="2">
+<h1><span class="header-section-number">2</span> Análisis de la riqueza
+de especies</h1>
 <p>Agrupamos la base de datos por el nombre de cada especie, para
 posteriormente hacer summarize y saber cuantas veces ha caido la misma
 especie en la trampa, por ejemplo.</p>
@@ -492,6 +515,7 @@ la tabla en función de una de las variables, el año.</p>
 ## ℹ Use `summarise(.groups = &quot;drop_last&quot;)` to silence this message.
 ## ℹ Use `summarise(.by = c(name, year))` for per-operation grouping
 ##   (`?dplyr::dplyr_by`) instead.</code></pre>
+</div>
 
 
 
