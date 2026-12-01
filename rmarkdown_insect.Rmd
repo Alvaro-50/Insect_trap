@@ -13,27 +13,36 @@ knitr::opts_chunk$set(echo = FALSE)
 knitr::opts_chunk$set(include = TRUE)
 ```
 
-```{r cargar librerias}
+```{r cargar librerias, echo=FALSE, warning=FALSE, message=FALSE}
 library(dplyr)
 library(ggplot2)
 library(knitr)
 ```
 
-```{r leer datos}
+```{r leer datos, echo=FALSE, warning=FALSE, message=FALSE}
 Datos <- read.csv("Insect Light Trap_files/Thomsen_Jørgensen_et_al._JAE_All_data_1992-2009.csv")
 ```
 
 A continuación hacemos una selección de columnas que nos interesan, todas excepto "date1" y "date2".
 
-```{r seleccionar columnas}
+```{r seleccionar columnas, echo=FALSE, warning=FALSE, message=FALSE}
 Datos_año <- Datos %>%
   select("order", "family","name", "year", "individuals") 
 ```
 
-```{r tabla}
+```{r tabla, echo=FALSE, warning=FALSE, message=FALSE}
 knitr::kable(head(Datos_año, 10))
 ```
 
+# Hipótesis
+
+¿La comunidad de insectos cambiará con el tiempo?\
+- ¿Disminuirá o aumentará la riqueza de especies?\
+- ¿Disminuirá o aumentará la abundancia de especies?\
+- ¿Cuál se verá menos perjudicado por el aumento de temperatura, coleópteros o lepidópteros?\
+- ¿Qué familia es más abundante en coleópteros y lepidópteros? ¿Ha cambiado la familia al pasar el tiempo?\
+
+# Análisis de la riqueza de especies
 
 Agrupamos la base de datos por el nombre de cada especie, para posteriormente hacer summarize y saber cuantas veces ha caido la misma especie en la trampa, por ejemplo.
 
