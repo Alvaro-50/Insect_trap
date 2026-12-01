@@ -9,7 +9,8 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = FALSE)
+knitr::opts_chunk$set(include = TRUE)
 ```
 
 ```{r cargar librerias}
@@ -21,4 +22,46 @@ library(knitr)
 ```{r leer datos}
 Datos <- read.csv("Insect Light Trap_files/Thomsen_Jørgensen_et_al._JAE_All_data_1992-2009.csv")
 ```
+
+A continuación hacemos una selección de columnas que nos interesan, todas excepto "date1" y "date2".
+
+```{r seleccionar columnas}
+Datos_año <- Datos %>%
+  select("order", "family","name", "year", "individuals") 
+```
+
+```{r tabla}
+knitr::kable(head(Datos_año, 10))
+```
+
+
+Agrupamos la base de datos por el nombre de cada especie, para posteriormente hacer summarize y saber cuantas veces ha caido la misma especie en la trampa, por ejemplo.
+
+```{r otra prueba}
+Datos_sp <- Datos %>%
+  select("order", "family","name", "year", "individuals") %>%
+  group_by(name)
+```
+
+```{r}
+obs <- summarize(Datos_sp, n())
+```
+
+Luego, a partir de la base de datos original, agrupamos por nombre de la especie y año, para:Cuantificar qué especies y cuantos individuos de la misma han caido en la trampa cada año
+
+```{r}
+Datos_sp_año <- Datos %>%
+  select("order", "family","name", "year", "individuals") %>%
+  group_by(name, year)
+```
+
+Mediante una función proporcionada por la IA, ordenamos los datos de la tabla en función de una de las variables, el año.
+
+```{r}
+obs_año <- summarize(Datos_sp_año, n()) %>%
+  arrange(year)
+```
+
+
+
 

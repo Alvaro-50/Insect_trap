@@ -11,7 +11,7 @@
 
 <meta name="author" content="Alvaro Morillo, Pablo Luque, David Clapes" />
 
-<meta name="date" content="2026-11-25" />
+<meta name="date" content="2026-12-01" />
 
 <title>Insect_trap</title>
 
@@ -352,12 +352,125 @@ display: none;
 
 <h1 class="title toc-ignore">Insect_trap</h1>
 <h4 class="author">Alvaro Morillo, Pablo Luque, David Clapes</h4>
-<h4 class="date">2026-11-25</h4>
+<h4 class="date">2026-12-01</h4>
 
 </div>
 
 
-
+<pre><code>## 
+## Adjuntando el paquete: &#39;dplyr&#39;</code></pre>
+<pre><code>## The following objects are masked from &#39;package:stats&#39;:
+## 
+##     filter, lag</code></pre>
+<pre><code>## The following objects are masked from &#39;package:base&#39;:
+## 
+##     intersect, setdiff, setequal, union</code></pre>
+<p>A continuación hacemos una selección de columnas que nos interesan,
+todas excepto “date1” y “date2”.</p>
+<table>
+<colgroup>
+<col width="16%" />
+<col width="17%" />
+<col width="42%" />
+<col width="6%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">order</th>
+<th align="left">family</th>
+<th align="left">name</th>
+<th align="right">year</th>
+<th align="right">individuals</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">1994</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">1994</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">1996</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">1998</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">1999</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">1999</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">2000</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">2003</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">2004</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">LEPIDOPTERA</td>
+<td align="left">ACROLEPIIDAE</td>
+<td align="left">Acrolepiopsis assectella Zell.</td>
+<td align="right">2006</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<p>Agrupamos la base de datos por el nombre de cada especie, para
+posteriormente hacer summarize y saber cuantas veces ha caido la misma
+especie en la trampa, por ejemplo.</p>
+<p>Luego, a partir de la base de datos original, agrupamos por nombre de
+la especie y año, para:Cuantificar qué especies y cuantos individuos de
+la misma han caido en la trampa cada año</p>
+<p>Mediante una función proporcionada por la IA, ordenamos los datos de
+la tabla en función de una de las variables, el año.</p>
+<pre><code>## `summarise()` has regrouped the output.
+## ℹ Summaries were computed grouped by name and year.
+## ℹ Output is grouped by name.
+## ℹ Use `summarise(.groups = &quot;drop_last&quot;)` to silence this message.
+## ℹ Use `summarise(.by = c(name, year))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.</code></pre>
 
 
 
