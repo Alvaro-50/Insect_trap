@@ -55,9 +55,7 @@ knitr::kable(head(Datos_año, 10))
 
 Además, se determinará la familia con mayor cantidad de registros en los 17 años de muestreos.
 
-# Análisis de la riqueza de especies
-
-Agrupamos la base de datos por el nombre de cada especie, para posteriormente hacer summarize y saber cuantas veces ha caido la misma especie en la trampa, por ejemplo.
+# Análisis de la abundancia de especies
 
 ```{r otra prueba}
 Datos_sp <- Datos %>%
@@ -69,21 +67,37 @@ Datos_sp <- Datos %>%
 obs <- summarize(Datos_sp, n())
 ```
 
-Luego, a partir de la base de datos original, agrupamos por nombre de la especie y año, para:Cuantificar qué especies y cuantos individuos de la misma han caido en la trampa cada año
+Mostramos el número de individuos por año en una tabla.\
 
 ```{r}
 Datos_sp_año <- Datos %>%
   select("order", "family","name", "year", "individuals") %>%
-  group_by(name, year)
+  group_by(year)
 ```
-
-Mediante una función proporcionada por la IA, ordenamos los datos de la tabla en función de una de las variables, el año.
 
 ```{r}
-obs_año <- summarize(Datos_sp_año, n()) %>%
-  arrange(year)
+datos_año_individuos <- Datos_sp_año %>% select("year", "individuals")
+
+abundancia <- datos_año_individuos %>% group_by(year) %>% summarize(total_individuos = sum(individuals, na.rm=TRUE))
+kable(abundancia, align="c", caption="Tabla 1. Número de individuos por año")
 ```
 
+Representamos gráficamente los resultados obtenidos en la Tabla 1.\
 
+```{r echo=FALSE, warning=FALSE, message=FALSE, fig.cap="Figura 1. Número de individuos por año"}
+abundancia %>% 
+  ggplot(aes(x=year, y=total_individuos))+
+  geom_col()+
+  geom_smooth(method = "lm", se=FALSE, color="red")+
+  labs(x="Años", y="Abundancia")
+```
 
+Calculamos el p-valor de la relación entre años y número de individuos. Lo vamos a hacer con un t-test tomando como variable cualitativa independiente "year" y como variable cuantitativa dependiente "total_individuos".\
+
+Calculamos su coeficiente de correlación:\
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+correlacion <- lm(year ~ total_individuos, data=abundancia)
+summary(correlacion)
+```
 
