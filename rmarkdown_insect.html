@@ -11,7 +11,7 @@
 
 <meta name="author" content="Alvaro Morillo, Pablo Luque, David Clapes" />
 
-<meta name="date" content="2026-12-01" />
+<meta name="date" content="2026-12-02" />
 
 <title>Insect_trap</title>
 
@@ -352,29 +352,22 @@ display: none;
 
 <h1 class="title toc-ignore">Insect_trap</h1>
 <h4 class="author">Alvaro Morillo, Pablo Luque, David Clapes</h4>
-<h4 class="date">2026-12-01</h4>
+<h4 class="date">2026-12-02</h4>
 
 </div>
 
 <div id="TOC">
 <ul>
-<li><a href="#hip%C3%B3tesis" id="toc-hipótesis"><span class="toc-section-number">1</span> Hipótesis</a></li>
-<li><a href="#an%C3%A1lisis-de-la-riqueza-de-especies" id="toc-análisis-de-la-riqueza-de-especies"><span class="toc-section-number">2</span> Análisis de la riqueza de
+<li><a href="#introducci%C3%B3n" id="toc-introducción"><span class="toc-section-number">1</span> Introducción</a></li>
+<li><a href="#hip%C3%B3tesis-y-objetivos" id="toc-hipótesis-y-objetivos"><span class="toc-section-number">2</span>
+Hipótesis y objetivos</a></li>
+<li><a href="#an%C3%A1lisis-de-la-riqueza-de-especies" id="toc-análisis-de-la-riqueza-de-especies"><span class="toc-section-number">3</span> Análisis de la riqueza de
 especies</a></li>
 </ul>
 </div>
 
-<p>A continuación hacemos una selección de columnas que nos interesan,
-todas excepto “date1” y “date2”.</p>
-<pre><code>## 
-## Adjuntando el paquete: &#39;dplyr&#39;</code></pre>
-<pre><code>## The following objects are masked from &#39;package:stats&#39;:
-## 
-##     filter, lag</code></pre>
-<pre><code>## The following objects are masked from &#39;package:base&#39;:
-## 
-##     intersect, setdiff, setequal, union</code></pre>
-<p>#Introducción</p>
+<div id="introducción" class="section level1" number="1">
+<h1><span class="header-section-number">1</span> Introducción</h1>
 <p>Los insectos son una clase (Insecta) del filo artrópodos con ciertas
 características en común, como un par de antenas y tres pares de patas.
 Es el grupo con más especies descritas actualmente, con aproximadamente
@@ -487,19 +480,37 @@ individuos.</p>
 </tr>
 </tbody>
 </table>
-<div id="hipótesis" class="section level1" number="1">
-<h1><span class="header-section-number">1</span> Hipótesis</h1>
-<p>¿La comunidad de insectos cambiará con el tiempo?<br />
-- ¿Disminuirá o aumentará la riqueza de especies?<br />
-- ¿Disminuirá o aumentará la abundancia de especies?<br />
-- ¿Cuál se verá menos perjudicado por el aumento de temperatura,
-coleópteros o lepidópteros?<br />
-- ¿Qué familia es más abundante en coleópteros y lepidópteros? ¿Ha
-cambiado la familia al pasar el tiempo?<br />
-</p>
 </div>
-<div id="análisis-de-la-riqueza-de-especies" class="section level1" number="2">
-<h1><span class="header-section-number">2</span> Análisis de la riqueza
+<div id="hipótesis-y-objetivos" class="section level1" number="2">
+<h1><span class="header-section-number">2</span> Hipótesis y
+objetivos</h1>
+<p><span style="font-size:25px;">¿La comunidad de insectos cambiará con
+el tiempo?</span><br />
+</p>
+<ul>
+<li>La abundancia y riqueza de insectos no disminuirá con el tiempo
+(H0)<br />
+</li>
+<li>La abundancia y riqueza de insectos disminuirá con el tiempo
+(H1)<br />
+</li>
+</ul>
+<p><span style="font-size:25px;">¿Cuál se verá menos perjudicado por el
+aumento de temperatura, coleópteros o lepidópteros?</span><br />
+</p>
+<ul>
+<li>Los lepidópteros no se verán significativamente más afectados que
+los coleópteros (H0)<br />
+</li>
+<li>Los lepidópteros se verán significativamente más afectados que los
+coleópteros (H1)<br />
+</li>
+</ul>
+<p>Además, se determinará la familia con mayor cantidad de registros en
+los 17 años de muestreos.</p>
+</div>
+<div id="análisis-de-la-riqueza-de-especies" class="section level1" number="3">
+<h1><span class="header-section-number">3</span> Análisis de la riqueza
 de especies</h1>
 <p>Agrupamos la base de datos por el nombre de cada especie, para
 posteriormente hacer summarize y saber cuantas veces ha caido la misma
