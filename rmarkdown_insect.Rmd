@@ -23,7 +23,7 @@ library(knitr)
 Datos <- read.csv("Insect Light Trap_files/Thomsen_Jørgensen_et_al._JAE_All_data_1992-2009.csv")
 ```
 
-#Introducción
+# Introducción
 
 Los insectos son una clase (Insecta) del filo artrópodos con ciertas características en común, como un par de antenas y tres pares de patas. Es el grupo con más especies descritas actualmente, con aproximadamente **un millón de especies**, aunque se cree que pueden haber de diez a veinte millones de especies en la Tierra. Según la [UNEP](https://www.unep.org/es) (United Nations Environment Programme) más de un 45% de las especies están en peligro de extinción por el cambio climático, especialmente grupos como lepidópteros y coleópteros, y en este análisis de datos veremos cómo afecta este aumento de temperatura a unas poblaciones de estos insectos en Copenhagen.
 
@@ -41,13 +41,19 @@ Datos_año <- Datos %>%
 knitr::kable(head(Datos_año, 10))
 ```
 
-# Hipótesis
+# Hipótesis y objetivos
 
-¿La comunidad de insectos cambiará con el tiempo?\
-- ¿Disminuirá o aumentará la riqueza de especies?\
-- ¿Disminuirá o aumentará la abundancia de especies?\
-- ¿Cuál se verá menos perjudicado por el aumento de temperatura, coleópteros o lepidópteros?\
-- ¿Qué familia es más abundante en coleópteros y lepidópteros? ¿Ha cambiado la familia al pasar el tiempo?\
+[¿La comunidad de insectos cambiará con el tiempo?]{style="font-size:25px;"}\
+
+- La abundancia y riqueza de insectos no disminuirá con el tiempo (H0)\
+- La abundancia y riqueza de insectos disminuirá con el tiempo (H1)\
+
+[¿Cuál se verá menos perjudicado por el aumento de temperatura, coleópteros o lepidópteros?]{style="font-size:25px;"}\
+
+- Los lepidópteros no se verán significativamente más afectados que los coleópteros (H0)\
+- Los lepidópteros se verán significativamente más afectados que los coleópteros (H1)\
+
+Además, se determinará la familia con mayor cantidad de registros en los 17 años de muestreos.
 
 # Análisis de la riqueza de especies
 
