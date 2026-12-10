@@ -214,4 +214,19 @@ correlacion_coleop <- lm(year ~ total_coleop, data=Datos_coleop_year)
 summary(correlacion_coleop)
 ```
 
+# Familia más abundante
+
+```{r}
+Data_fam <- Datos %>% 
+  select("family", "individuals")
+
+sum_family <- Data_fam %>% 
+  group_by(family) %>% 
+  summarize(fam_indv = sum(individuals, na.rm = TRUE)) %>% 
+  filter(fam_indv > 5000)
+
+kable(sum_family, align = "c", caption= "Tabla 3. Familias con mayor número de individuos")
+```
+ 
+
 
