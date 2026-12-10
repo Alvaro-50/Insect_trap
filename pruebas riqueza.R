@@ -23,6 +23,9 @@ riq_fin <- riq3 %>%
 riq_final <- riq_fin %>% 
   select(year, n)
 
+
+##Riqueza cada año
+
 riq_92 <- patata %>%
   filter(year == "1992") %>% 
   count(name)

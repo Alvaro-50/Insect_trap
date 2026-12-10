@@ -45,8 +45,8 @@ knitr::kable(head(Datos_año, 10))
 
 [¿La comunidad de insectos cambiará con el tiempo?]{style="font-size:25px;"}\
 
-- La abundancia y riqueza de insectos no disminuirá con el tiempo (H0)\
-- La abundancia y riqueza de insectos disminuirá con el tiempo (H1)\
+- La abundancia y riqueza de insectos no cambiará de forma significativa con el tiempo (H0)\
+- La abundancia y riqueza de insectos cambiará de forma significativa con el tiempo (H1)\
 
 [¿Cuál se verá menos perjudicado por el aumento de temperatura, coleópteros o lepidópteros?]{style="font-size:25px;"}\
 
@@ -92,12 +92,67 @@ abundancia %>%
   labs(x="Años", y="Abundancia")
 ```
 
-Calculamos el p-valor de la relación entre años y número de individuos. Lo vamos a hacer con un t-test tomando como variable cualitativa independiente "year" y como variable cuantitativa dependiente "total_individuos".\
+Calculamos el p-valor de la relación entre años y número de individuos. Lo vamos a hacer con un lm con dos variables cuantitativas, una es "year" y otra es "total_individuos".\
 
 Calculamos su coeficiente de correlación:\
 
 ```{r echo=FALSE, warning=FALSE, message=FALSE}
 correlacion <- lm(year ~ total_individuos, data=abundancia)
 summary(correlacion)
+```
+
+# Análisis de la Riqueza de especies
+
+```{r}
+Prueba_riq <- Datos_año %>%
+  select(name, year)
+```
+
+```{r}
+riq <- Prueba_riq %>%
+  group_by(year) %>% 
+  count(name)
+```
+
+```{r}
+riq2 <- riq %>% 
+  select(year, name) %>%
+  mutate(as.factor(year))
+```
+
+```{r}
+riq_fin <- riq2 %>% 
+  group_by(year) %>% 
+  count(as.factor(year))
+```
+
+Mostramos el numero de especies (riqueza) en cada año.\
+
+```{r}
+riq_final <- riq_fin %>% 
+  select(year, n)
+kable(riq_final, align="c", caption="Tabla 2. Número de especies por año")
+```
+
+
+Hacemos una gráfica.\
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, fig.cap="Figura 2. Número de especies por año"}
+riq_final %>%
+  ggplot(aes(x=year, y=n)) +
+  geom_point(color = "black") +
+  geom_line(color = "black", linewidth = 0.4, linetype = "dashed") + 
+  geom_smooth(method = "lm", se = FALSE, color = "red") +
+  labs(x="Años", y="Riqueza")
+```
+
+Calculamos el p-valor de la relación entre años y el número de especies. Lo vamos a hacer con un lm con dos variables cuantitativas, una es "year" y otra es "n".\
+
+Calculamos su coeficiente de correlación:\
+
+
+```{r}
+correlacion_riq <- lm(year ~ n, data=riq_final)
+summary(correlacion_riq)
 ```
 
