@@ -156,3 +156,62 @@ correlacion_riq <- lm(year ~ n, data=riq_final)
 summary(correlacion_riq)
 ```
 
+
+# Análisis de los órdenes (Lepidoptera y Coleoptera)
+
+
+```{r}
+Datos_order <- Datos %>%
+  select("order", "year", "individuals") %>%
+  group_by(order)
+```
+
+Nos quedamos solo con las observaciones de Lepidoptera. ya que primero veremos el efecto del cambio climático en este grupo
+
+```{r}
+Datos_lep <- Datos_order %>% 
+  filter(order %in% c("LEPIDOPTERA"))
+Datos_lep_year <- Datos_lep %>% 
+  group_by(year) %>% 
+  summarize(total_lepidop = sum(individuals, na.rm = TRUE))
+```
+
+
+
+```{r}
+Datos_lep_year %>% 
+  ggplot(aes(x=year, y=total_lepidop))+
+  geom_col()+
+  geom_smooth(method = "lm", se = FALSE, color = "red") +
+  labs(x="Años", y="individuos de Lepidoptera")
+```
+
+```{r}
+correlacion_lepidop <- lm(year ~ total_lepidop, data=Datos_lep_year)
+summary(correlacion_lepidop)
+```
+
+COLEOPTEROS:
+
+```{r}
+Datos_coleop <- Datos_order %>% 
+  filter(order %in% c("COLEOPTERA"))
+Datos_coleop_year <- Datos_coleop %>% 
+  group_by(year) %>% 
+  summarize(total_coleop = sum(individuals, na.rm = TRUE))
+```
+
+```{r}
+Datos_coleop_year %>% 
+  ggplot(aes(x=year, y=total_coleop))+
+  geom_col()+
+  geom_smooth(method = "lm", se = FALSE, color = "red") +
+  labs(x="Años", y="individuos de Coleoptera")
+```
+
+```{r}
+correlacion_coleop <- lm(year ~ total_coleop, data=Datos_coleop_year)
+summary(correlacion_coleop)
+```
+
+
