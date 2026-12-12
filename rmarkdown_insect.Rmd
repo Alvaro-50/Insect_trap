@@ -246,3 +246,46 @@ barplot(rev(sum_family$Abundancia_familias), horiz = TRUE,
 
 Queremos correlacionar el numero de individuos registrados cada año con el numero de dias totales en los que se puso la trampa cada año. Para hacer esto tenemos que restar las columnas de las fechas
 
+```{r}
+Datos_dias <- Datos %>%
+  select(year, date1, date2, individuals)
+```
+
+```{r}
+Datos_dias_1 <- Datos_dias %>%
+  mutate(
+    date1 = as.Date(date1, format = "%m/%d/%Y"),
+    date2 = as.Date(date2, format = "%m/%d/%Y"),
+    diferencia_dias = as.numeric(date2 - date1)
+  )
+```
+
+```{r}
+Datos_dias_cor <- Datos_dias_1 %>%
+  select(year, diferencia_dias, individuals)
+```
+
+```{r}
+Datos_dias_anuales <- Datos_dias_cor %>%
+  group_by(year) %>%
+  summarise(
+    total_dias = sum(diferencia_dias, na.rm = TRUE),
+    total_individuos = sum(individuals, na.rm = TRUE)
+  )
+```
+
+La correlacion entre el numero de dias que se ha puesto la trampa y el numero de individuos registrados:
+
+```{r}
+tabla_cor <- Datos_dias_anuales %>%
+summarize(corrdias = cor(total_dias, total_individuos))
+```
+
+```{r}
+Datos_dias_anuales %>%
+  ggplot(aes(x= total_individuos, y =total_dias)) +
+  geom_jitter() +
+  geom_smooth(method = "lm", se = TRUE)
+```
+
+
