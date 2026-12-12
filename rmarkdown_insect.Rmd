@@ -92,6 +92,8 @@ abundancia %>%
   labs(x="Años", y="Abundancia")
 ```
 
+Observamos como la abundancia de individuos aumenta ligeramente con el tiempo tal y cómo nos indica la línea de tendencia. El año con menor número de registros fue 1993 mientras que el año con mayor número de individuos fue 2006.\
+
 Calculamos el p-valor de la relación entre años y número de individuos. Lo vamos a hacer con un lm con dos variables cuantitativas, una es "year" y otra es "total_individuos".\
 
 Calculamos su coeficiente de correlación:\
@@ -100,6 +102,8 @@ Calculamos su coeficiente de correlación:\
 correlacion <- lm(year ~ total_individuos, data=abundancia)
 summary(correlacion)
 ```
+
+El p-valor obtenido (mayor a 0.05) nos indica que la relación entre el número de individuos y los años no es significativa probablemente debido a las altas fluctuaciones en los registros entre años.
 
 # Análisis de la Riqueza de especies
 
@@ -126,7 +130,7 @@ riq_fin <- riq2 %>%
   count(as.factor(year))
 ```
 
-Mostramos el numero de especies (riqueza) en cada año.\
+Se analiza el número de especies (riqueza) en cada año. Estas las representamos en una tabla como la anterior.\
 
 ```{r}
 riq_final <- riq_fin %>% 
@@ -135,7 +139,7 @@ kable(riq_final, align="c", caption="Tabla 2. Número de especies por año")
 ```
 
 
-Hacemos una gráfica.\
+Hacemos una gráfica que represente los datos obtenidos en la Tabla 2.\
 
 ```{r echo=FALSE, warning=FALSE, message=FALSE, fig.cap="Figura 2. Número de especies por año"}
 riq_final %>%
@@ -145,6 +149,8 @@ riq_final %>%
   geom_smooth(method = "lm", se = TRUE, color = "red") +
   labs(x="Años", y="Riqueza")
 ```
+
+Los resultados obtenidos en esta gráfica también siguen una tendencia positiva representada con la línea de tendencia. Al igual que con la abundancia, 1993 fue el año con menor número de registros y 2006 el año de mayor número de registros.\
 
 Calculamos el p-valor de la relación entre años y el número de especies. Lo vamos a hacer con un lm con dos variables cuantitativas, una es "year" y otra es "n".\
 
@@ -156,6 +162,7 @@ correlacion_riq <- lm(year ~ n, data=riq_final)
 summary(correlacion_riq)
 ```
 
+Obtenemos un p-valor tanto en abundancia como riqueza mayor a 0.05 por lo que se acepta la hipótesis nula “la abundancia y riqueza de insectos no cambiará de forma significativa con el tiempo”.
 
 # Análisis de los órdenes (Lepidoptera y Coleoptera)
 
@@ -165,6 +172,8 @@ Datos_order <- Datos %>%
   select("order", "year", "individuals") %>%
   group_by(order)
 ```
+
+Analizamos el número de individuos de Lepidoptera y Coleoptera en estos 17 años para observar si el cambio climático ha tenido efecto en la abundancia de cada orden.\
 
 Nos quedamos solo con las observaciones de Lepidoptera. ya que primero veremos el efecto del cambio climático en este grupo
 
@@ -176,7 +185,7 @@ Datos_lep_year <- Datos_lep %>%
   summarize(total_lepidop = sum(individuals, na.rm = TRUE))
 ```
 
-
+En esta gráfica vemos como la tendencia aparentemente aumenta, aunque tendremos que hacer un modelo lineal para obtener el p-valor y saber si realmente hay relación entre estas variables, y así saber si el aumento de mariposas es realmente significativo con el tiempo
 
 ```{r}
 Datos_lep_year %>% 
@@ -191,7 +200,9 @@ correlacion_lepidop <- lm(year ~ total_lepidop, data=Datos_lep_year)
 summary(correlacion_lepidop)
 ```
 
-COLEOPTEROS:
+Análisis de la abundancia de coleópteros:
+
+Ahora haremos el mismo procedimiento pero con las observaciones de Coleoptera, seleccionando las columnas de órden (filtrando para obtener solo Coleoptera), individuos y años
 
 ```{r}
 Datos_coleop <- Datos_order %>% 
@@ -200,6 +211,8 @@ Datos_coleop_year <- Datos_coleop %>%
   group_by(year) %>% 
   summarize(total_coleop = sum(individuals, na.rm = TRUE))
 ```
+
+Esta gráfica nos dice que aparentemente los coleópteros siguen una tendencia muy parecida a los lepidópteros, aumentando con el tiempo, sin embargo realizaremos otro modelo lineal para comprobar si la relación es significativa y realmente están relacionadas las dos variables
 
 ```{r}
 Datos_coleop_year %>% 
@@ -214,7 +227,11 @@ correlacion_coleop <- lm(year ~ total_coleop, data=Datos_coleop_year)
 summary(correlacion_coleop)
 ```
 
+El p-valor de Lepidoptera es mayor a 0.05 por lo que no existe una relación significativa entre la abundancia de este orden y los años. Sin embargo, para el orden Coleoptera si que se observa un p-valor inferior a 0.05 por lo que se podría aceptar la hipótesis nula “Los lepidópteros no se verán significativamente más afectados que los coleópteros” y señalar que son los coleópteros los que sí se ven afectados por el cambio climático, en este caso, aumentando sus poblaciones.
+
 # Familias más abundantes
+
+Analizaremos los datos de cada familia y separaremos las 10 familias más abundantes en cuanto a número de individuos.
 
 ```{r}
 Data_fam <- Datos %>% 
@@ -227,6 +244,8 @@ sum_family <- Data_fam %>%
 
 kable(sum_family, align = "c", caption= "Tabla 3. Familias con mayor número de individuos")
 ```
+
+Realizamos un gráfico de barras para representar los datos obtenidos.
 
 ```{r}
 par(mar = c(5, 6, 4, 2))
@@ -241,6 +260,7 @@ barplot(rev(sum_family$Abundancia_familias), horiz = TRUE,
 
 ```
 
+En esta gráfica obtenemos como familia más abundante Yponomeutidae, del orden Lepidoptera. El gráfico de barras muestra las 10 familias más abundantes en el tiempo transcurrido.
 
 # Correlacion dias con individuos registrados
 
