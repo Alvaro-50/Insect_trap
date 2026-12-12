@@ -242,4 +242,7 @@ barplot(rev(sum_family$Abundancia_familias), horiz = TRUE,
 ```
 
 
+# Correlacion dias con individuos registrados
+
+Queremos correlacionar el numero de individuos registrados cada año con el numero de dias totales en los que se puso la trampa cada año. Para hacer esto tenemos que restar las columnas de las fechas
 
