@@ -53,7 +53,7 @@ knitr::kable(head(Datos_año, 10))
 - Los lepidópteros no se verán significativamente más afectados que los coleópteros (H0)\
 - Los lepidópteros se verán significativamente más afectados que los coleópteros (H1)\
 
-Además, se determinará la familia con mayor cantidad de registros en los 17 años de muestreos.
+Además, se determinarán las familias con mayor cantidad de registros en los 17 años de muestreos.
 
 # Análisis de la abundancia de especies
 
@@ -142,7 +142,7 @@ riq_final %>%
   ggplot(aes(x=year, y=n)) +
   geom_point(color = "black") +
   geom_line(color = "black", linewidth = 0.4, linetype = "dashed") + 
-  geom_smooth(method = "lm", se = FALSE, color = "red") +
+  geom_smooth(method = "lm", se = TRUE, color = "red") +
   labs(x="Años", y="Riqueza")
 ```
 
@@ -214,7 +214,7 @@ correlacion_coleop <- lm(year ~ total_coleop, data=Datos_coleop_year)
 summary(correlacion_coleop)
 ```
 
-# Familia más abundante
+# Familias más abundantes
 
 ```{r}
 Data_fam <- Datos %>% 
@@ -222,11 +222,24 @@ Data_fam <- Datos %>%
 
 sum_family <- Data_fam %>% 
   group_by(family) %>% 
-  summarize(fam_indv = sum(individuals, na.rm = TRUE)) %>% 
-  filter(fam_indv > 5000)
+  summarize(Abundancia_familias = sum(individuals, na.rm = TRUE)) %>% 
+  filter(Abundancia_familias > 4000)
 
 kable(sum_family, align = "c", caption= "Tabla 3. Familias con mayor número de individuos")
 ```
- 
+
+```{r}
+par(mar = c(5, 6, 4, 2))
+
+barplot(rev(sum_family$Abundancia_familias), horiz = TRUE,
+        names.arg = rev(sum_family$family),
+        las = 1,
+        cex.names = 0.7,
+        main = "Familias más abundantes",
+        col="skyblue",
+        xlab = "Abundancia")
+
+```
+
 
 
