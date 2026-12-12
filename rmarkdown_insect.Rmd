@@ -3,6 +3,8 @@ title: "Análisis de las comunidades de insectos"
 author: "Álvaro Morillo, Pablo Luque, David Clapés"
 date: "`r Sys.Date()`"
 output: 
+  github_document:
+    html_preview: FALSE
   html_document:
     toc: TRUE
     number_sections: TRUE
@@ -329,6 +331,16 @@ Datos_dias_anuales %>%
   geom_jitter() +
   geom_smooth(method = "lm", se = TRUE)
 ```
+
+# Conclusión
+
+Tras el análisis de los datos, hemos podido observar que apenas han habido relaciones significativas entre las variables. Esto se traduce en que el paso de los años y el consecuente aumento de la temperatura no parece afectar en gran medida a las comunidades de Lepidopteros y Coleopteros.\
+
+A pesar de haber obtenido relaciones significativas, hay una tendencia positiva en la abundancia y riqueza de ambos grupos con el paso del tiempo. Sin embargo, esta tendencia **no se debe malinterpretar**, puesto que la toma de datos base del estudio original **NO sigue un esfuerzo de muestreo constante**, sino que presenta irregularidades que ponen en duda los resultados obtenidos, ya que estos no son comparables.\
+
+En conclusión, no es posible evaluar de forma correcta estas comunidades de insectos por lo mencionado anteriormente y que se requiere de más estudios capaces de sobrepasar las limitaciones de este proyecto.
+
+
 
 # Bibliografía
 
