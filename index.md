@@ -1,7 +1,7 @@
 Análisis de las comunidades de insectos
 ================
 Álvaro Morillo, Pablo Luque, David Clapés
-2026-12-12
+2026-12-14
 
 <img src="Insect%20Light%20Trap_files/Logo_UCO.png"
 style="width:15.0%" />
@@ -41,8 +41,7 @@ style="width:50.0%" />
 Utilizamos un conjunto de datos para el cuál se fueron realizando
 observaciones durante 17 años. Este conjunto de datos viene dispuesto en
 forma de tabla con 7 columnas y hasta 44088 filas, para el cuál
-seleccionamos las columnas de orden, familia, especie, año e
-individuos.\
+seleccionamos las columnas de orden, familia, especie, año e individuos.
 
 Para conocer el número de columnas y filas de la base de datos,
 utilizamos `ncol(Datos)` y `nrow(Datos)`, respectivamente.
@@ -65,20 +64,20 @@ Tabla 1.Primeras 10 filas de la base de datos
 # Hipótesis y objetivos
 
 <span style="font-size:25px;">¿La comunidad de insectos cambiará con el
-tiempo?</span>\
+tiempo?</span>
 
 - La abundancia y riqueza de insectos no cambiará de forma significativa
-  con el tiempo (**H0**)\
+  con el tiempo (**H0**)
 - La abundancia y riqueza de insectos cambiará de forma significativa
-  con el tiempo (**H1**)\
+  con el tiempo (**H1**)
 
 <span style="font-size:25px;">¿Cuál se verá menos perjudicado por el
-aumento de temperatura, coleópteros o lepidópteros?</span>\
+aumento de temperatura, coleópteros o lepidópteros?</span>
 
 - Los lepidópteros no se verán significativamente más afectados que los
-  coleópteros (**H0**)\
+  coleópteros (**H0**)
 - Los lepidópteros se verán significativamente más afectados que los
-  coleópteros (**H1**)\
+  coleópteros (**H1**)
 
 <span style="font-size:25px;">¿Cómo influye el esfuerzo de muestreo en
 la cantidad de registros por año?</span>
@@ -91,7 +90,7 @@ los 17 años de muestreos.
 ## Análisis de la abundancia de especies
 
 Para obtener la abundancia anual de todos los insectos, usamos los
-siguientes bolques de código:
+siguientes bloques de código:
 
 ``` r
 Datos_sp_año <- Datos %>%
@@ -137,14 +136,14 @@ Figura 1. Número de individuos por año
 Observamos como la abundancia de individuos **aumenta ligeramente** con
 el tiempo tal y cómo nos indica la línea de tendencia. El año con menor
 número de registros fue 1993, mientras que el año con mayor número de
-individuos fue 2006.\
+individuos fue 2006.
 
 Calculamos el **p-valor** de la relación entre años y número de
 individuos. Lo vamos a hacer mediante un lm con dos variables
 cuantitativas, una es “year” y otra es “total_individuos”, por la
-naturaleza de estas variables efectuamos un modelo lineal.\
+naturaleza de estas variables efectuamos un modelo lineal.
 
-Calculamos su coeficiente de correlación:\
+Calculamos su coeficiente de correlación:
 
     ## 
     ## Call:
@@ -199,7 +198,7 @@ riq_fin <- riq2 %>%
 ```
 
 Se analiza el número de especies (riqueza) en cada año. Estas las
-representamos en una tabla como la anterior.\
+representamos en una tabla como la anterior.
 
 | year |  n  |
 |:----:|:---:|
@@ -212,7 +211,7 @@ representamos en una tabla como la anterior.\
 
 Tabla 3. Número de especies por año
 
-Hacemos una gráfica que represente los datos obtenidos en la Tabla 3.\
+Hacemos una gráfica que represente los datos obtenidos en la Tabla 3.
 
 ``` r
 riq_final %>%
@@ -238,13 +237,13 @@ Figura 2. Número de especies por año
 Los resultados obtenidos en esta gráfica también siguen una **tendencia
 positiva** representada con la línea de tendencia. Al igual que con la
 abundancia, 1993 fue el año con menor número de registros y 2006 el año
-de mayor número de registros.\
+de mayor número de registros.
 
 Calculamos el **p-valor** de la relación entre años y el número de
 especies. Lo vamos a hacer con un lm con dos variables cuantitativas,
-una es “year” y otra es “n”.\
+una es “year” y otra es “n”.
 
-Calculamos su coeficiente de correlación:\
+Calculamos su coeficiente de correlación:
 
     ## 
     ## Call:
@@ -273,7 +272,7 @@ insectos no cambiará de forma significativa con el tiempo”.
 
 Analizamos el número de individuos de *Lepidoptera* y *Coleoptera* en
 estos 17 años para observar si el cambio climático ha tenido efecto en
-la abundancia de cada orden.\
+la abundancia de cada orden.
 
 Nos quedamos solo con las observaciones de Lepidoptera. ya que primero
 veremos el efecto del cambio climático en este grupo. Para ello usamos
@@ -395,6 +394,18 @@ Tabla 4. Familias con mayor número de individuos
 
 Realizamos un gráfico de barras para representar los datos obtenidos:
 
+``` r
+par(mar = c(5, 6, 4, 2))
+
+barplot(rev(sum_family$Abundancia_familias), horiz = TRUE,
+        names.arg = rev(sum_family$family),
+        las = 1,
+        cex.names = 0.7,
+        main = "Familias más abundantes",
+        col="skyblue",
+        xlab = "Abundancia")
+```
+
 <div class="figure" style="text-align: center">
 
 <img src="index_files/figure-gfm/unnamed-chunk-21-1.png" alt="Figura 5. Familias más abundantes"  />
@@ -405,9 +416,16 @@ Figura 5. Familias más abundantes
 
 </div>
 
+``` r
+#Este chunck de código se basa en los apuntes de Ecoinformática de uno de los integrantes, nos ha sido de mucha ayuda para representar otro diagrama de barras de forma diferente
+```
+
 En esta gráfica obtenemos como familia más abundante
 ***Yponomeutidae***, del orden Lepidoptera. El gráfico de barras muestra
 las 10 familias más abundantes en el tiempo transcurrido.
+
+<img src="Insect%20Light%20Trap_files/Yponomeuta%20cagnagella.jpg"
+style="width:25.0%" />
 
 ## Relación entre esfuerzo de muestreo y registros
 
@@ -446,6 +464,16 @@ Datos_dias_anuales <- Datos_dias_cor %>%
 La correlacion entre el número de dias que se ha puesto la trampa y el
 número de individuos registrados:
 
+``` r
+tabla_cor <- Datos_dias_anuales %>%
+summarize(corrdias = cor(total_dias, total_individuos))
+kable(tabla_cor)
+```
+
+|  corrdias |
+|----------:|
+| 0.5149194 |
+
 <div class="figure" style="text-align: center">
 
 <img src="index_files/figure-gfm/unnamed-chunk-27-1.png" alt="Figura 6. Registros por esfuerzo de muestreo"  />
@@ -462,15 +490,14 @@ Tras el análisis de los datos, hemos podido observar que apenas han
 habido relaciones significativas entre las variables. Esto se traduce en
 que el paso de los años y el consecuente aumento de la temperatura no
 parece afectar en gran medida a las comunidades de Lepidopteros y
-Coleopteros.\
+Coleopteros.
 
 A pesar de haber obtenido relaciones significativas, hay una tendencia
 positiva en la abundancia y riqueza de ambos grupos con el paso del
 tiempo. Sin embargo, esta tendencia **no se debe malinterpretar**,
 puesto que la toma de datos base del estudio original **NO sigue un
 esfuerzo de muestreo constante**, sino que presenta irregularidades que
-ponen en duda los resultados obtenidos, ya que estos no son
-comparables.\
+ponen en duda los resultados obtenidos, ya que estos no son comparables.
 
 En conclusión, no es posible evaluar de forma correcta estas comunidades
 de insectos por lo mencionado anteriormente y que se requiere de más
