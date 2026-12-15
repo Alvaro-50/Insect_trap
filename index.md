@@ -3,6 +3,21 @@ Análisis de las comunidades de insectos
 Álvaro Morillo, Pablo Luque, David Clapés
 2026-12-15
 
+- [1 Introducción](#1-introducción)
+- [2 Hipótesis y objetivos](#2-hipótesis-y-objetivos)
+- [3 Metodología](#3-metodología)
+  - [3.1 Análisis de la abundancia de
+    especies](#31-análisis-de-la-abundancia-de-especies)
+  - [3.2 Análisis de la Riqueza de
+    especies](#32-análisis-de-la-riqueza-de-especies)
+  - [3.3 Análisis de los órdenes (*Lepidoptera* y
+    *Coleoptera*)](#33-análisis-de-los-órdenes-lepidoptera-y-coleoptera)
+  - [3.4 Familias más abundantes](#34-familias-más-abundantes)
+  - [3.5 Relación entre esfuerzo de muestreo y
+    registros](#35-relación-entre-esfuerzo-de-muestreo-y-registros)
+- [4 Conclusión](#4-conclusión)
+- [5 Bibliografía](#5-bibliografía)
+
 <img src="Insect%20Light%20Trap_files/Logo_UCO.png"
 style="width:15.0%" />
 <img src="Insect%20Light%20Trap_files/Grado_de_Biología.png"
@@ -16,7 +31,7 @@ body {background-color: #F0FFF0}
 body {background-color: #F0FFF0}
 </style>
 
-# Introducción
+# 1 Introducción
 
 Los **insectos** son una clase (*Insecta*) del filo artrópodos con
 ciertas características en común, como un par de antenas y tres pares de
@@ -69,7 +84,7 @@ utilizamos `ncol(Datos)` y `nrow(Datos)`, respectivamente.
 
 Tabla 1.Primeras 10 filas de la base de datos
 
-# Hipótesis y objetivos
+# 2 Hipótesis y objetivos
 
 <span style="font-size:25px;">¿La comunidad de insectos cambiará con el
 tiempo?</span>
@@ -93,9 +108,9 @@ la cantidad de registros por año?</span>
 Además, se determinarán las familias con mayor cantidad de registros en
 los 17 años de muestreos.
 
-# Metodología
+# 3 Metodología
 
-## Análisis de la abundancia de especies
+## 3.1 Análisis de la abundancia de especies
 
 Para obtener la abundancia anual de todos los insectos, usamos los
 siguientes bloques de código:
@@ -177,7 +192,7 @@ nula**, indicando que la relación entre el número de individuos y los
 años **NO es significativa**, probablemente debido a las altas
 fluctuaciones en los registros entre años.
 
-## Análisis de la Riqueza de especies
+## 3.2 Análisis de la Riqueza de especies
 
 Para obtener la riqueza de especies anual usamos los siguientes bloques
 de código:
@@ -276,7 +291,7 @@ Obtenemos un p-valor tanto en abundancia como riqueza mayor a 0.05 por
 lo que se **acepta la hipótesis nula** “la abundancia y riqueza de
 insectos no cambiará de forma significativa con el tiempo”.
 
-## Análisis de los órdenes (*Lepidoptera* y *Coleoptera*)
+## 3.3 Análisis de los órdenes (*Lepidoptera* y *Coleoptera*)
 
 Analizamos el número de individuos de *Lepidoptera* y *Coleoptera* en
 estos 17 años para observar si el cambio climático ha tenido efecto en
@@ -380,7 +395,7 @@ coleópteros” y señalar que son los coleópteros los que sí se ven
 afectados por el cambio climático, en este caso, aumentando sus
 poblaciones.
 
-## Familias más abundantes
+## 3.4 Familias más abundantes
 
 Analizaremos los datos de cada familia y separaremos las 10 familias más
 abundantes en cuanto a número de individuos.
@@ -439,7 +454,7 @@ style="width:50.0%" alt="Yponomeuta cagnagella" />
 cagnagella</em></figcaption>
 </figure>
 
-## Relación entre esfuerzo de muestreo y registros
+## 3.5 Relación entre esfuerzo de muestreo y registros
 
 Queremos correlacionar el numero de individuos registrados cada año con
 el numero de dias totales en los que se puso la trampa. Para hacer esto
@@ -496,7 +511,7 @@ Figura 6. Registros por esfuerzo de muestreo
 
 </div>
 
-# Conclusión
+# 4 Conclusión
 
 Tras el análisis de los datos, hemos podido observar que apenas han
 habido relaciones significativas entre las variables. Esto se traduce en
@@ -515,7 +530,7 @@ En conclusión, no es posible evaluar de forma correcta estas comunidades
 de insectos por lo mencionado anteriormente y que se requiere de más
 estudios capaces de sobrepasar las limitaciones de este proyecto.
 
-# Bibliografía
+# 5 Bibliografía
 
 Para elaborar este informe se ha utilizado el software R ([R Core Team
 2026](#ref-R-base)) y los paquetes dplyr ([Wickham, François, et al.
