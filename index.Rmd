@@ -45,7 +45,7 @@ Los **insectos** son una clase (*Insecta*) del filo artrópodos con ciertas cara
 
 Todos los datos provienen de este artículo: [@thomsen2015a]
 
-En este informe se pretenden analizar cambios presentados en la **riqueza** de especies y **abundancia** de individuos. También se busca predecir qué orden logrará adaptarse mejor a las condiciones de **temperatura** a las que se expondrán los insectos con el cambio climático. Por último, se determinará la **familia** con mayor abundancia de individuos al inicio del muestreo (1992) y al final (2009) pudiendo así comparar resultados. Para ello se utilizaron trampas de luz de Robinson.
+En este informe se pretenden analizar cambios presentados en la **riqueza** de especies y **abundancia** de individuos. También se busca predecir qué orden logrará adaptarse mejor a las condiciones de **temperatura** a las que se expondrán los insectos con el cambio climático. Por último, se determinará la **familia** con mayor abundancia de individuos durante este periodo. Para ello se utilizaron trampas de luz de Robinson.
 
 ![](Insect%20Light%20Trap_files/Robinson_trap_Ellyn-edited-scaled.jpeg){width="50%"}
 
@@ -350,7 +350,7 @@ Datos_dias_anuales %>%
 
 Tras el análisis de los datos, hemos podido observar que apenas han habido relaciones significativas entre las variables. Esto se traduce en que el paso de los años y el consecuente aumento de la temperatura no parece afectar en gran medida a las comunidades de Lepidopteros y Coleopteros.
 
-A pesar de haber obtenido relaciones significativas, hay una tendencia positiva en la abundancia y riqueza de ambos grupos con el paso del tiempo. Sin embargo, esta tendencia **no se debe malinterpretar**, puesto que la toma de datos base del estudio original **NO sigue un esfuerzo de muestreo constante**, sino que presenta irregularidades que ponen en duda los resultados obtenidos, ya que estos no son comparables.
+A pesar de no haber obtenido relaciones significativas, hay una tendencia positiva en la abundancia y riqueza de ambos grupos con el paso del tiempo. Sin embargo, esta tendencia **no se debe malinterpretar**, puesto que la toma de datos base del estudio original **NO sigue un esfuerzo de muestreo constante**, sino que presenta irregularidades que ponen en duda los resultados obtenidos, ya que estos no son comparables.
 
 En conclusión, no es posible evaluar de forma correcta estas comunidades de insectos por lo mencionado anteriormente y que se requiere de más estudios capaces de sobrepasar las limitaciones de este proyecto.
 
