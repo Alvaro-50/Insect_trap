@@ -348,12 +348,13 @@ Datos_dias_anuales %>%
 
 # Conclusión
 
-Tras el análisis de los datos, hemos podido observar que apenas han habido relaciones significativas entre las variables. Esto se traduce en que el paso de los años y el consecuente aumento de la temperatura no parece afectar en gran medida a las comunidades de Lepidopteros y Coleopteros.
+Tras el análisis de los datos, hemos podido observar que apenas han habido relaciones significativas entre las variables. Esto se traduce en que el paso de los años y el consecuente aumento de la temperatura no parece afectar negativamente a las comunidades de Lepidopteros y Coleopteros.
 
-A pesar de no haber obtenido relaciones significativas, hay una tendencia positiva en la abundancia y riqueza de ambos grupos con el paso del tiempo. Sin embargo, esta tendencia **no se debe malinterpretar**, puesto que la toma de datos base del estudio original **NO sigue un esfuerzo de muestreo constante**, sino que presenta irregularidades que ponen en duda los resultados obtenidos, ya que estos no son comparables.
+A pesar de no haber obtenido relaciones significativas, hay una tendencia positiva en la abundancia y riqueza de ambos grupos con el paso del tiempo. Esto se puede explicar de la siguiente manera: la pérdida de especies adaptadas al frío ha ido acompañada de un aumento de especies adaptadas al calor.
 
-En conclusión, no es posible evaluar de forma correcta estas comunidades de insectos por lo mencionado anteriormente y que se requiere de más estudios capaces de sobrepasar las limitaciones de este proyecto.
+Sin embargo, esta tendencia **no se debe malinterpretar**, puesto que la toma de datos base del estudio original **NO sigue un esfuerzo de muestreo constante**, sino que presenta irregularidades que ponen en duda los resultados obtenidos.
 
+En conclusión, no es posible evaluar de forma correcta la riqueza y abundancia de las comunidades de insectos por lo mencionado anteriormente y que se requiere de más estudios capaces de sobrepasar las limitaciones de este proyecto.
 
 
 # Bibliografía
