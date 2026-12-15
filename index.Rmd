@@ -1,6 +1,7 @@
 ---
 title: "Análisis de las comunidades de insectos"
 author: "Álvaro Morillo, Pablo Luque, David Clapés"
+
 date: "`r Sys.Date()`"
 output: 
   github_document:
@@ -11,6 +12,10 @@ output:
 bibliography: references.bib
 link-citations: TRUE 
 ---
+
+```{css, echo=TRUE}
+body {background-color: #F0FFF0}
+```
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
@@ -48,8 +53,8 @@ Datos_año <- Datos %>%
   select("order", "family","name", "year", "individuals") 
 ```
 
-```{r tabla, echo=FALSE, warning=FALSE, message=FALSE}
-knitr::kable(head(Datos_año, 10), caption="Tabla 1.Primeras 10 filas de la base de datos")
+```{r tabla, echo=FALSE, warning=FALSE, message=FALSE, fig.align='center'}
+knitr::kable(head(Datos, 10), caption="Tabla 1.Primeras 10 filas de la base de datos")
 ```
 
 # Hipótesis y objetivos
@@ -154,7 +159,7 @@ riq_fin <- riq2 %>%
 
 Se analiza el número de especies (riqueza) en cada año. Estas las representamos en una tabla como la anterior.
 
-```{r}
+```{r fig.align='center'}
 riq_final <- riq_fin %>% 
   select(year, n)
 kable(head(riq_final,6), align="c", caption="Tabla 3. Número de especies por año")
@@ -256,7 +261,7 @@ El **p-valor de Lepidoptera es mayor a 0.05** por lo que NO existe una relación
 
 Analizaremos los datos de cada familia y separaremos las 10 familias más abundantes en cuanto a número de individuos.
 
-```{r}
+```{r, fig.align='center'}
 Data_fam <- Datos %>% 
   select("family", "individuals")
 
@@ -286,7 +291,7 @@ barplot(rev(sum_family$Abundancia_familias), horiz = TRUE,
 
 En esta gráfica obtenemos como familia más abundante ***Yponomeutidae***, del orden Lepidoptera. El gráfico de barras muestra las 10 familias más abundantes en el tiempo transcurrido.
 
-![](Insect%20Light%20Trap_files/Yponomeuta cagnagella.jpg){width="25%"}
+![*Yponomeuta cagnagella*](Insect%20Light%20Trap_files/Yponomeuta cagnagella.jpg){width="50%"}
 
 ## Relación entre esfuerzo de muestreo y registros
 
@@ -334,6 +339,7 @@ Datos_dias_anuales %>%
   geom_jitter() +
   geom_smooth(method = "lm", se = TRUE)
 ```
+
 
 # Conclusión
 

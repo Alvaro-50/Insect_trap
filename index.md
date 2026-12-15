@@ -1,7 +1,15 @@
 Análisis de las comunidades de insectos
 ================
 Álvaro Morillo, Pablo Luque, David Clapés
-2026-12-14
+2026-12-15
+
+``` css
+body {background-color: #F0FFF0}
+```
+
+<style type="text/css">
+body {background-color: #F0FFF0}
+</style>
 
 <img src="Insect%20Light%20Trap_files/Logo_UCO.png"
 style="width:15.0%" />
@@ -46,18 +54,18 @@ seleccionamos las columnas de orden, familia, especie, año e individuos.
 Para conocer el número de columnas y filas de la base de datos,
 utilizamos `ncol(Datos)` y `nrow(Datos)`, respectivamente.
 
-| order       | family       | name                           | year | individuals |
-|:------------|:-------------|:-------------------------------|-----:|------------:|
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1994 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1994 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1996 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1998 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1999 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1999 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 2000 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 2003 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 2004 |           1 |
-| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 2006 |           1 |
+| order | family | name | year | date1 | date2 | individuals |
+|:---|:---|:---|---:|:---|:---|---:|
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1994 | 8/12/94 | 8/21/94 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1994 | 8/22/94 | 8/25/94 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1996 | 7/24/96 | 7/25/96 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1998 | 7/13/98 | 7/19/98 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1999 | 8/9/99 | 8/10/99 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 1999 | 8/30/99 | 8/31/99 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 2000 | 7/28/00 | 7/30/00 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 2003 | 8/19/03 | 8/28/03 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 2004 | 7/26/04 | 7/27/04 | 1 |
+| LEPIDOPTERA | ACROLEPIIDAE | Acrolepiopsis assectella Zell. | 2006 | 7/14/06 | 7/20/06 | 1 |
 
 Tabla 1.Primeras 10 filas de la base de datos
 
@@ -125,7 +133,7 @@ Representamos gráficamente los resultados obtenidos de esta tabla:
 
 <div class="figure" style="text-align: center">
 
-<img src="index_files/figure-gfm/unnamed-chunk-4-1.png" alt="Figura 1. Número de individuos por año"  />
+<img src="index_files/figure-gfm/unnamed-chunk-5-1.png" alt="Figura 1. Número de individuos por año"  />
 <p class="caption">
 
 Figura 1. Número de individuos por año
@@ -224,7 +232,7 @@ riq_final %>%
 
 <div class="figure" style="text-align: center">
 
-<img src="index_files/figure-gfm/unnamed-chunk-11-1.png" alt="Figura 2. Número de especies por año"  />
+<img src="index_files/figure-gfm/unnamed-chunk-12-1.png" alt="Figura 2. Número de especies por año"  />
 <p class="caption">
 
 Figura 2. Número de especies por año
@@ -295,7 +303,7 @@ aumento de mariposas es realmente significativo con el tiempo
 
 <div class="figure" style="text-align: center">
 
-<img src="index_files/figure-gfm/unnamed-chunk-15-1.png" alt="Figura 3.Abundancia de Lepidopteros con los años"  />
+<img src="index_files/figure-gfm/unnamed-chunk-16-1.png" alt="Figura 3.Abundancia de Lepidopteros con los años"  />
 <p class="caption">
 
 Figura 3.Abundancia de Lepidopteros con los años
@@ -336,7 +344,7 @@ variables
 
 <div class="figure" style="text-align: center">
 
-<img src="index_files/figure-gfm/unnamed-chunk-18-1.png" alt="Figura 4.Abundancia de Coleopteros con los años"  />
+<img src="index_files/figure-gfm/unnamed-chunk-19-1.png" alt="Figura 4.Abundancia de Coleopteros con los años"  />
 <p class="caption">
 
 Figura 4.Abundancia de Coleopteros con los años
@@ -408,7 +416,7 @@ barplot(rev(sum_family$Abundancia_familias), horiz = TRUE,
 
 <div class="figure" style="text-align: center">
 
-<img src="index_files/figure-gfm/unnamed-chunk-21-1.png" alt="Figura 5. Familias más abundantes"  />
+<img src="index_files/figure-gfm/unnamed-chunk-22-1.png" alt="Figura 5. Familias más abundantes"  />
 <p class="caption">
 
 Figura 5. Familias más abundantes
@@ -424,8 +432,12 @@ En esta gráfica obtenemos como familia más abundante
 ***Yponomeutidae***, del orden Lepidoptera. El gráfico de barras muestra
 las 10 familias más abundantes en el tiempo transcurrido.
 
+<figure>
 <img src="Insect%20Light%20Trap_files/Yponomeuta%20cagnagella.jpg"
-style="width:25.0%" />
+style="width:50.0%" alt="Yponomeuta cagnagella" />
+<figcaption aria-hidden="true"><em>Yponomeuta
+cagnagella</em></figcaption>
+</figure>
 
 ## Relación entre esfuerzo de muestreo y registros
 
@@ -476,7 +488,7 @@ kable(tabla_cor)
 
 <div class="figure" style="text-align: center">
 
-<img src="index_files/figure-gfm/unnamed-chunk-27-1.png" alt="Figura 6. Registros por esfuerzo de muestreo"  />
+<img src="index_files/figure-gfm/unnamed-chunk-28-1.png" alt="Figura 6. Registros por esfuerzo de muestreo"  />
 <p class="caption">
 
 Figura 6. Registros por esfuerzo de muestreo
