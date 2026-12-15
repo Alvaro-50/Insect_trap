@@ -3,6 +3,11 @@ Análisis de las comunidades de insectos
 Álvaro Morillo, Pablo Luque, David Clapés
 2026-12-15
 
+<img src="Insect%20Light%20Trap_files/Logo_UCO.png"
+style="width:15.0%" />
+<img src="Insect%20Light%20Trap_files/Grado_de_Biología.png"
+style="width:15.0%" />
+
 ``` css
 body {background-color: #F0FFF0}
 ```
@@ -10,11 +15,6 @@ body {background-color: #F0FFF0}
 <style type="text/css">
 body {background-color: #F0FFF0}
 </style>
-
-<img src="Insect%20Light%20Trap_files/Logo_UCO.png"
-style="width:15.0%" />
-<img src="Insect%20Light%20Trap_files/Grado_de_Biología.png"
-style="width:15.0%" />
 
 # Introducción
 

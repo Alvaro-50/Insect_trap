@@ -1,6 +1,6 @@
 ---
 title: "Análisis de las comunidades de insectos"
-author: "Álvaro Morillo, Pablo Luque, David Clapés"
+author: "Álvaro Morillo, Pablo Luque, David Clapés                    "
 
 date: "`r Sys.Date()`"
 output: 
@@ -12,10 +12,6 @@ output:
 bibliography: references.bib
 link-citations: TRUE 
 ---
-
-```{css, echo=TRUE}
-body {background-color: #F0FFF0}
-```
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
@@ -33,6 +29,10 @@ Datos <- read.csv("Insect Light Trap_files/Thomsen_Jørgensen_et_al._JAE_All_dat
 ```
 
 ![](Insect%20Light%20Trap_files/Logo_UCO.png){width="15%"} ![](Insect%20Light%20Trap_files/Grado_de_Biología.png){width="15%"}
+
+```{css, echo=TRUE}
+body {background-color: #F0FFF0}
+```
 
 # Introducción
 
