@@ -1,6 +1,6 @@
 ---
 title: "Análisis de las comunidades de insectos"
-author: "Álvaro Morillo, Pablo Luque, David Clapés                    "
+author: "Álvaro Morillo Baena, Pablo Luque López, David Clapés Gámez                    "
 
 date: "`r Sys.Date()`"
 output: 
@@ -168,6 +168,7 @@ Se analiza el número de especies (riqueza) en cada año. Estas las representamo
 riq_final <- riq_fin %>% 
   select(year, n)
 kable(head(riq_final,6), align="c", caption="Tabla 3. Número de especies por año")
+#Los últimos 4 chunks anteriores convergen en este último, todos ellos para obtener una tabla que agrupe la riqueza de cada año
 ```
 
 Hacemos una gráfica que represente los datos obtenidos en la Tabla 3.
@@ -185,9 +186,8 @@ riq_final %>%
 
 Los resultados obtenidos en esta gráfica también siguen una **tendencia positiva** representada con la línea de tendencia. Al igual que con la abundancia, 1993 fue el año con menor número de registros y 2006 el año de mayor número de registros.
 
-Calculamos el **p-valor** de la relación entre años y el número de especies. Lo vamos a hacer con un lm con dos variables cuantitativas, una es "year" y otra es "n".
+Calculamos el **p-valor** de la relación entre años y el número de especies. Lo vamos a hacer con un lm (modelo lineal) con dos variables cuantitativas, una es "year" y otra es "n":
 
-Calculamos su coeficiente de correlación:
 
 ```{r}
 correlacion_riq <- lm(year ~ n, data=riq_final)
@@ -266,7 +266,7 @@ El **p-valor de Lepidoptera es mayor a 0.05** por lo que NO existe una relación
 
 Analizaremos los datos de cada familia y separaremos las 10 familias más abundantes en cuanto a número de individuos.
 
-```{r, fig.align='center'}
+```{r, echo=TRUE, fig.align='center'}
 Data_fam <- Datos %>% 
   select("family", "individuals")
 
