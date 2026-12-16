@@ -359,4 +359,15 @@ En conclusión, no es posible evaluar de forma correcta la riqueza y abundancia 
 
 # Bibliografía
 
+<!-- Para asegurar la reproducibilidad de los resultados es necesario
+conocer el sistema operativo y la versión de software y paquetes -->
+
 Para elaborar este informe se ha utilizado el software R [@R-base] y los paquetes dplyr [@R-dplyr], ggplot2 [@R-ggplot2] y knitr [@R-knitr]
+
+El sistema operativo y la versión del software utilizados:
+
+```{r echo=FALSE}
+session <- sessionInfo()
+print(session)
+```
+
